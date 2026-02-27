@@ -73,7 +73,17 @@ export default function ScrollVideo() {
             // Force initial render just in case ScrollTrigger doesn't fire update immediately at 0
             renderFrame(0);
 
+            // Re-calculate layout to address shifting issues when loading finishes without a resize event.
+            // A slight delay is crucial here because React might need a frame or two to apply final DOM sizes 
+            // after the global loader dismounts or custom fonts finish loading.
+            const timers = [
+                setTimeout(() => ScrollTrigger.refresh(), 100),
+                setTimeout(() => ScrollTrigger.refresh(), 500),
+                setTimeout(() => ScrollTrigger.refresh(), 1000),
+            ];
+
             return () => {
+                timers.forEach(clearTimeout);
                 ScrollTrigger.getAll().forEach(t => t.kill());
             };
         },
