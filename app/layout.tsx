@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SmoothScroller from "@/components/smooth-scroller";
+import { LoaderProvider } from "@/components/loader-provider";
+import GlobalLoader from "@/components/global-loader";
 
 export const metadata: Metadata = {
   title: "Construct Computer - AI Agent",
@@ -15,9 +17,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased font-sans text-white bg-black">
-        <SmoothScroller>
-          {children}
-        </SmoothScroller>
+        <LoaderProvider>
+          <GlobalLoader />
+          <SmoothScroller>
+            {children}
+          </SmoothScroller>
+        </LoaderProvider>
       </body>
     </html>
   );

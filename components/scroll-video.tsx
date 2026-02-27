@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLoader } from "./loader-provider";
 
 if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
@@ -17,45 +18,24 @@ const TOTAL_FRAMES = 1021;
 export default function ScrollVideo() {
     const containerRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const [imagesLoaded, setImagesLoaded] = useState(0);
-    const imageCache = useRef<HTMLImageElement[]>([]);
+    const { imageCache, isLoading } = useLoader();
 
-    // Preload images
+    // Set canvas dimensions and draw first frame when loader finishes
     useEffect(() => {
-        const preloadImages = async () => {
-            const cache: HTMLImageElement[] = [];
-            for (let i = 1; i <= TOTAL_FRAMES; i++) {
-                const img = new Image();
-                // Format: frame_0001.jpg
-                const frameNumber = i.toString().padStart(4, "0");
-                img.src = `/frames/frame_${frameNumber}.jpg`;
-                cache.push(img);
-            }
-            imageCache.current = cache;
-
-            // Draw first frame when the first image loads
-            if (cache.length > 0) {
-                cache[0].onload = () => {
-                    setImagesLoaded(prev => prev + 1);
-                    if (canvasRef.current) {
-                        const ctx = canvasRef.current.getContext("2d");
-                        canvasRef.current.width = cache[0].width || 1920;
-                        canvasRef.current.height = cache[0].height || 1080;
-                        if (ctx) ctx.drawImage(cache[0], 0, 0);
-                    }
-                };
-            }
-        };
-
-        preloadImages();
-    }, []);
+        if (!isLoading && imageCache.length > 0 && canvasRef.current) {
+            const ctx = canvasRef.current.getContext("2d");
+            canvasRef.current.width = imageCache[0].width || 1920;
+            canvasRef.current.height = imageCache[0].height || 1080;
+            if (ctx) ctx.drawImage(imageCache[0], 0, 0);
+        }
+    }, [isLoading, imageCache]);
 
     useGSAP(
         () => {
             const canvas = canvasRef.current;
             const container = containerRef.current;
 
-            if (!canvas || !container || imageCache.current.length === 0) return;
+            if (!canvas || !container || imageCache.length === 0 || isLoading) return;
 
             const ctx = canvas.getContext("2d");
             if (!ctx) return;
@@ -71,7 +51,7 @@ export default function ScrollVideo() {
 
                 // Only draw if frame actually changed relative to clamped progression
                 if (currentFrameIndex !== nextFrameIndex) {
-                    const imgToDraw = imageCache.current[nextFrameIndex];
+                    const imgToDraw = imageCache[nextFrameIndex];
                     if (imgToDraw && imgToDraw.complete && imgToDraw.naturalWidth > 0) {
                         ctx.drawImage(imgToDraw, 0, 0, canvas.width, canvas.height);
                     }
@@ -97,13 +77,13 @@ export default function ScrollVideo() {
                 ScrollTrigger.getAll().forEach(t => t.kill());
             };
         },
-        { scope: containerRef, dependencies: [imagesLoaded > 0] }
+        { scope: containerRef, dependencies: [!isLoading, imageCache.length] }
     );
 
     return (
         <div
             ref={containerRef}
-            className="relative flex h-screen w-full translate-y-[-300px] items-center justify-center overflow-hidden bg-black"
+            className="relative flex  w-full  items-center justify-center overflow-hidden bg-black"
         >
             <canvas
                 ref={canvasRef}
