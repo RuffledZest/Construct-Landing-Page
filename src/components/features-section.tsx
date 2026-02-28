@@ -326,7 +326,10 @@ export default function FeaturesSection() {
         </div>
       </div>
       {/* Bottom gradient — blends into CTA section */}
-      <div className="absolute inset-x-0 bottom-0 h-[300px] bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none z-10" />
+      <div
+        className="absolute inset-x-0 bottom-0 h-[300px] pointer-events-none z-10"
+        style={{ background: 'linear-gradient(to top, #0a0a0a, transparent)' }}
+      />
     </section>
   );
 }

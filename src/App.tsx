@@ -27,7 +27,10 @@ export default function App() {
 
           {/* Dark Overlays for text legibility and smooth blend to next section */}
           <div className="absolute inset-0 z-0 bg-white mix-blend-multiply" />
-          <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-[#0a0a0a]/20" />
+          <div
+            className="absolute inset-0 z-0"
+            style={{ background: 'linear-gradient(to top, #0a0a0a, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.2))' }}
+          />
 
           {/* Navigation */}
           <nav className="relative z-10 flex w-full items-center justify-between px-6 py-8 md:px-12 lg:px-24">
@@ -99,9 +102,15 @@ export default function App() {
             </video>
             <div className="absolute inset-0 bg-black/40 pointer-events-none" />
             {/* Top gradient: blends video into black above — no hard edge on appear */}
-            <div className="absolute top-0 left-0 right-0 h-[350px] bg-gradient-to-b from-black to-transparent pointer-events-none z-[1]" />
+            <div
+              className="absolute top-0 left-0 right-0 h-[350px] pointer-events-none z-[1]"
+              style={{ background: 'linear-gradient(to bottom, #000000, transparent)' }}
+            />
             {/* Bottom gradient: fades video into black below — no hard edge */}
-            <div className="absolute bottom-0 left-0 right-0 h-[300px] bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none z-[1]" />
+            <div
+              className="absolute bottom-0 left-0 right-0 h-[300px] pointer-events-none z-[1]"
+              style={{ background: 'linear-gradient(to top, #0a0a0a, transparent)' }}
+            />
             {/* All content on one screen: text → showcase → features heading */}
             <div className="relative z-10 flex flex-col items-center w-full h-full pt-4">
               <InteractiveIcons />

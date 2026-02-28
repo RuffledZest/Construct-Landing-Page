@@ -13,9 +13,15 @@ export default function CtaSection() {
       </video>
 
       {/* Top gradient — blends video into black above */}
-      <div className="absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-[#0a0a0a] to-transparent pointer-events-none z-[1]" />
+      <div
+        className="absolute inset-x-0 top-0 h-[300px] pointer-events-none z-[1]"
+        style={{ background: 'linear-gradient(to bottom, #0a0a0a, transparent)' }}
+      />
       {/* Bottom gradient — blends video into black below */}
-      <div className="absolute inset-x-0 bottom-0 h-[300px] bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none z-[1]" />
+      <div
+        className="absolute inset-x-0 bottom-0 h-[300px] pointer-events-none z-[1]"
+        style={{ background: 'linear-gradient(to top, #0a0a0a, transparent)' }}
+      />
 
       <div className="relative z-10 mx-auto max-w-[782px] px-6 text-center pt-24 md:pt-32">
         {/* Heading */}
