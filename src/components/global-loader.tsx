@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { useLoader } from "./loader-provider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,7 +22,7 @@ export default function GlobalLoader() {
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="text-2xl md:text-3xl font-serif italic tracking-wide text-white"
                         >
-                            ConstructComputer
+                            Construct
                         </motion.div>
 
                         {/* Progress Bar Container */}

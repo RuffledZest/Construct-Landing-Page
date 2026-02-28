@@ -1,17 +1,20 @@
-"use client";
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 
 export default function InteractiveIcons() {
     const [isXHovered, setIsXHovered] = useState(false);
 
     return (
-        <div className="relative flex min-h-[80vh] w-full flex-col items-center justify-center bg-black py-20 px-4 text-center font-sans">
-
-            {/* Container for the text block to anchor absolute elements relative to it */}
-            <div className="relative max-w-4xl text-[36px] sm:text-[44px] md:text-[56px] leading-[1.3] font-normal text-white drop-shadow-md">
+        <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="relative flex w-full flex-col items-center justify-center py-2 px-4 text-center font-sans"
+        >
+            <div
+                className="relative max-w-3xl text-[22px] sm:text-[28px] md:text-[34px] leading-[1.2] font-normal text-white drop-shadow-md"
+            >
 
                 {/* ROW 1 */}
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
@@ -20,7 +23,7 @@ export default function InteractiveIcons() {
                     <span className="relative flex items-center justify-center">
                         <span className="font-serif italic text-[#63e1ff]">Mails,</span>
                         <motion.div
-                            className="absolute z-10 w-[70px] h-[70px] sm:w-[90px] sm:h-[90px] drop-shadow-2xl cursor-pointer"
+                            className="absolute z-10 w-[55px] h-[55px] sm:w-[70px] sm:h-[70px] drop-shadow-2xl cursor-pointer"
                             style={{ left: "60%" }}
                             initial={{ rotate: -10, y: 0 }}
                             whileHover={{
@@ -31,7 +34,7 @@ export default function InteractiveIcons() {
                                 transition: { type: "spring", stiffness: 300, damping: 15 },
                             }}
                         >
-                            <Image src="/MailIcon.png" alt="Mail" fill className="object-contain" />
+                            <img src="/MailIcon.png" alt="Mail" className="absolute inset-0 w-full h-full object-contain" />
                         </motion.div>
                     </span>
                     <span>Making</span>
@@ -39,14 +42,14 @@ export default function InteractiveIcons() {
                 </div>
 
                 {/* ROW 2 */}
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-4 sm:mt-6">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-2 sm:mt-3">
                     <span>Handling</span>
                     {/* Github Icon Wrapper */}
                     <span className="relative flex items-center justify-center group">
                         {/* The text has a bit of extra margin to make room for the icon */}
                         <span className="font-serif italic text-[#63e1ff] pr-4 sm:pr-8">Codebases,</span>
                         <motion.div
-                            className="absolute z-10 w-[70px] h-[70px] sm:w-[90px] sm:h-[90px] drop-shadow-2xl cursor-pointer"
+                            className="absolute z-10 w-[55px] h-[55px] sm:w-[70px] sm:h-[70px] drop-shadow-2xl cursor-pointer"
                             style={{ left: "20%" }}
                             initial={{ rotate: 10, x: 0, y: 0 }}
                             whileHover={{
@@ -56,7 +59,7 @@ export default function InteractiveIcons() {
                                 transition: { type: "spring", stiffness: 300, damping: 20 },
                             }}
                         >
-                            <Image src="/GithubIcon.png" alt="Github" fill className="object-contain" />
+                            <img src="/GithubIcon.png" alt="Github" className="absolute inset-0 w-full h-full object-contain" />
                         </motion.div>
                     </span>
 
@@ -69,7 +72,7 @@ export default function InteractiveIcons() {
                     >
                         <span className="font-serif italic text-[#63e1ff]">Socials,</span>
                         <motion.div
-                            className="absolute z-10 w-[60px] h-[60px] sm:w-[80px] sm:h-[80px] drop-shadow-2xl cursor-pointer"
+                            className="absolute z-10 w-[50px] h-[50px] sm:w-[65px] sm:h-[65px] drop-shadow-2xl cursor-pointer"
                             style={{ left: "80%" }}
                             initial={{ rotate: -5, y: 0 }}
                             whileHover={{
@@ -80,7 +83,7 @@ export default function InteractiveIcons() {
                                 transition: { type: "spring", stiffness: 300, damping: 15 },
                             }}
                         >
-                            <Image src="/XIcon.png" alt="X (Twitter)" fill className="object-contain" />
+                            <img src="/XIcon.png" alt="X (Twitter)" className="absolute inset-0 w-full h-full object-contain" />
 
                             {/* Chat Popups */}
                             <AnimatePresence>
@@ -117,13 +120,13 @@ export default function InteractiveIcons() {
                 </div>
 
                 {/* ROW 3 */}
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-4 sm:mt-6">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-2 sm:mt-3">
                     <span>Deep Searching on</span>
                     {/* Safari Icon Wrapper */}
                     <span className="relative flex items-center justify-center">
                         <span className="font-serif italic text-[#63e1ff]">Browser.</span>
                         <motion.div
-                            className="absolute z-10 w-[70px] h-[70px] sm:w-[90px] sm:h-[90px] drop-shadow-2xl cursor-pointer"
+                            className="absolute z-10 w-[55px] h-[55px] sm:w-[70px] sm:h-[70px] drop-shadow-2xl cursor-pointer"
                             style={{ left: "-40%", top: "-10%" }}
                             initial={{ rotate: 0 }}
                             whileHover={{
@@ -132,11 +135,11 @@ export default function InteractiveIcons() {
                                 transition: { type: "spring", stiffness: 200, damping: 12 },
                             }}
                         >
-                            <Image src="/SafariIcon.png" alt="Safari" fill className="object-contain" />
+                            <img src="/SafariIcon.png" alt="Safari" className="absolute inset-0 w-full h-full object-contain" />
                         </motion.div>
                     </span>
                 </div>
             </div>
-        </div>
+        </motion.div>
     );
 }
